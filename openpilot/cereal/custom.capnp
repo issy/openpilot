@@ -503,7 +503,16 @@ struct ModelDataV2SP @0xa1680744031fdb2d {
   }
 }
 
-struct CustomReserved10 @0xcb9fd56c7057593a {
+struct GpsLocationSP @0xcb9fd56c7057593a {
+  latitude @0 :Float64;
+  longitude @1 :Float64;
+  speed @2 :Float32;
+  bearingDeg @3 :Float32;
+  horizontalAccuracy @4 :Float32;  # m
+  bearingAccuracyDeg @5 :Float32;
+  hasFix @6 :Bool;
+  gpsOK @7 :Bool;  # a raw fix arrived in the last 2 s
+  fused @8 :Bool;  # false while passing the raw fix through
 }
 
 struct CustomReserved11 @0xc2243c65e0340384 {
@@ -512,11 +521,40 @@ struct CustomReserved11 @0xc2243c65e0340384 {
 struct CustomReserved12 @0x9ccdc8676701b412 {
 }
 
-struct CustomReserved13 @0xcd96dafb67a082d0 {
+# infiniteCable claims reserved custom slots from the high end.
+struct OnroadEventIC @0xcd96dafb67a082d0 {
+  events @0 :List(Event);
+
+  struct Event {
+    name @0 :EventName;
+    enable @1 :Bool;
+    noEntry @2 :Bool;
+    warning @3 :Bool;
+    userDisable @4 :Bool;
+    softDisable @5 :Bool;
+    immediateDisable @6 :Bool;
+    preEnable @7 :Bool;
+    permanent @8 :Bool;
+    overrideLongitudinal @9 :Bool;
+    overrideLateral @10 :Bool;
+  }
+
+  enum EventName {
+    steerFaultWarning @0;
+    dashcamModeRadDisEngOn @1;
+    radarDisableFailed @2;
+  }
 }
 
 struct ControlsStateIC @0xb057204d7deadf3f {
   modelDesiredCurvature @0 :Float32;
+  curvatureLearning @1 :CurvatureLearning;
+
+  struct CurvatureLearning {
+    valid @0 :Bool;
+    desiredCurvature @1 :Float32;
+    correction @2 :Float32;  # additive correction requested before actuator limits
+  }
 }
 
 struct LongitudinalPlanIC @0xbd443b539493bc68 {
