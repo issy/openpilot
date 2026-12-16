@@ -82,6 +82,7 @@ def chestnut_cable() -> bool:
   on the port is a cable too, so it counts only while Jetlink is off (jetlink
   docs/porting.md)."""
   from openpilot.common.hardware.usb import cable_connected
+  # TODO: Maybe check for usb_host_connected()?
   return cable_connected() and not link_on()
 
 

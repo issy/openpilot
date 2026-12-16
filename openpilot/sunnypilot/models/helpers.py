@@ -159,13 +159,6 @@ def resolve_bundle_by_ref(
 
 
 def _validate_active_bundle(params: Params, source: str, available_bundles: list[custom.ModelManagerSP.ModelBundle] | None = None) -> None:
-  global _LAST_VALIDATED_RAW
-  # the big-model slot's missing files are fetched, not a reason to reset: an
-  # accelerator runs the pick without them, and for a chestnut the manager
-  # fetches them (ModelManagerSP._fetch_big_model_files). A change from
-  # upstream for chestnuts too: files gone means a re-fetch, not the default
-  check_files = source != "chestnut"
-
   key = ACTIVE_BUNDLE_KEYS[source]
   raw_bundle = params.get(key)
   if not raw_bundle:
